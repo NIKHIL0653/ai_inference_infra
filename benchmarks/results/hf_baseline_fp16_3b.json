@@ -1,0 +1,37 @@
+{
+  "run_name": "hf_baseline_fp16_3b",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "mode": "mixed",
+  "requests_per_level": 16,
+  "max_tokens": 128,
+  "slo_ttft_ms": 500.0,
+  "slo_tpot_ms": 50.0,
+  "gpu_hourly_cost_usd": 0.35,
+  "sweep": [
+    {
+      "concurrency": 4,
+      "summary": {
+        "total_requests": 16,
+        "succeeded": 16,
+        "rejected_429": 0,
+        "failed_other": 0,
+        "wall_time_s": 25.6778,
+        "output_tok_per_s": 79.758,
+        "total_tok_per_s": 99.23,
+        "goodput_pct": 0.0,
+        "ttft_p50_ms": 6219.422,
+        "ttft_p95_ms": 7541.236,
+        "ttft_p99_ms": 7541.236,
+        "tpot_p50_ms": 48.59,
+        "tpot_p95_ms": 58.916,
+        "tpot_p99_ms": 58.916,
+        "itl_p95_ms": null,
+        "e2e_p50_ms": 6219.422,
+        "e2e_p95_ms": 7541.236,
+        "e2e_p99_ms": 7541.236,
+        "queue_wait_p95_ms": 0.0,
+        "cost_per_1m_output_tokens_usd": 1.219
+      }
+    }
+  ]
+}

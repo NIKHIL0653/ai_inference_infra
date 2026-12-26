@@ -1,0 +1,232 @@
+{
+  "run_name": "vllm_fp16_3b",
+  "model": "Qwen/Qwen2.5-3B-Instruct",
+  "mode": "mixed",
+  "requests_per_level": 24,
+  "max_tokens": 128,
+  "slo_ttft_ms": 500.0,
+  "slo_tpot_ms": 50.0,
+  "gpu_hourly_cost_usd": 0.35,
+  "sweep": [
+    {
+      "concurrency": 1,
+      "summary": {
+        "total_requests": 24,
+        "succeeded": 24,
+        "rejected_429": 0,
+        "failed_other": 0,
+        "wall_time_s": 264.5738,
+        "output_tok_per_s": 11.611,
+        "total_tok_per_s": 14.465,
+        "goodput_pct": 16.67,
+        "ttft_p50_ms": 66.121,
+        "ttft_p95_ms": 125.98,
+        "ttft_p99_ms": 871.628,
+        "tpot_p50_ms": 105.983,
+        "tpot_p95_ms": 109.272,
+        "tpot_p99_ms": 109.744,
+        "itl_p95_ms": 111.491,
+        "e2e_p50_ms": 13528.927,
+        "e2e_p95_ms": 13942.248,
+        "e2e_p99_ms": 14021.84,
+        "queue_wait_p95_ms": 234634.297,
+        "cost_per_1m_output_tokens_usd": 8.3733
+      },
+      "gpu_before": {
+        "available": true,
+        "name": "Tesla T4",
+        "vram_used_bytes": 14067957760,
+        "vram_total_bytes": 16106127360,
+        "sm_util_pct": 0.0,
+        "power_watts": 32.44,
+        "temp_c": 62.0
+      },
+      "gpu_after": {
+        "available": true,
+        "name": "Tesla T4",
+        "vram_used_bytes": 14091026432,
+        "vram_total_bytes": 16106127360,
+        "sm_util_pct": 100.0,
+        "power_watts": 57.11,
+        "temp_c": 77.0
+      },
+      "metrics_excerpt": "# HELP gateway_requests_rejected_total Requests shed by admission control or guardrails\n# TYPE gateway_requests_rejected_total counter"
+    },
+    {
+      "concurrency": 2,
+      "summary": {
+        "total_requests": 24,
+        "succeeded": 24,
+        "rejected_429": 0,
+        "failed_other": 0,
+        "wall_time_s": 49.9459,
+        "output_tok_per_s": 61.507,
+        "total_tok_per_s": 76.623,
+        "goodput_pct": 100.0,
+        "ttft_p50_ms": 100.769,
+        "ttft_p95_ms": 124.805,
+        "ttft_p99_ms": 138.651,
+        "tpot_p50_ms": 31.986,
+        "tpot_p95_ms": 32.788,
+        "tpot_p99_ms": 32.801,
+        "itl_p95_ms": 35.325,
+        "e2e_p50_ms": 4155.528,
+        "e2e_p95_ms": 4260.03,
+        "e2e_p99_ms": 4262.146,
+        "queue_wait_p95_ms": 45248.887,
+        "cost_per_1m_output_tokens_usd": 1.5807
+      },
+      "gpu_before": {
+        "available": true,
+        "name": "Tesla T4",
+        "vram_used_bytes": 14091026432,
+        "vram_total_bytes": 16106127360,
+        "sm_util_pct": 100.0,
+        "power_watts": 57.11,
+        "temp_c": 77.0
+      },
+      "gpu_after": {
+        "available": true,
+        "name": "Tesla T4",
+        "vram_used_bytes": 14091026432,
+        "vram_total_bytes": 16106127360,
+        "sm_util_pct": 100.0,
+        "power_watts": 68.22,
+        "temp_c": 76.0
+      },
+      "metrics_excerpt": "# HELP gateway_requests_rejected_total Requests shed by admission control or guardrails\n# TYPE gateway_requests_rejected_total counter"
+    },
+    {
+      "concurrency": 4,
+      "summary": {
+        "total_requests": 24,
+        "succeeded": 24,
+        "rejected_429": 0,
+        "failed_other": 0,
+        "wall_time_s": 25.4031,
+        "output_tok_per_s": 120.93,
+        "total_tok_per_s": 150.651,
+        "goodput_pct": 100.0,
+        "ttft_p50_ms": 126.728,
+        "ttft_p95_ms": 139.01,
+        "ttft_p99_ms": 153.148,
+        "tpot_p50_ms": 32.301,
+        "tpot_p95_ms": 32.648,
+        "tpot_p99_ms": 32.743,
+        "itl_p95_ms": 35.868,
+        "e2e_p50_ms": 4227.137,
+        "e2e_p95_ms": 4277.513,
+        "e2e_p99_ms": 4283.423,
+        "queue_wait_p95_ms": 21127.233,
+        "cost_per_1m_output_tokens_usd": 0.804
+      },
+      "gpu_before": {
+        "available": true,
+        "name": "Tesla T4",
+        "vram_used_bytes": 14091026432,
+        "vram_total_bytes": 16106127360,
+        "sm_util_pct": 100.0,
+        "power_watts": 42.37,
+        "temp_c": 76.0
+      },
+      "gpu_after": {
+        "available": true,
+        "name": "Tesla T4",
+        "vram_used_bytes": 14093123584,
+        "vram_total_bytes": 16106127360,
+        "sm_util_pct": 100.0,
+        "power_watts": 68.47,
+        "temp_c": 77.0
+      },
+      "metrics_excerpt": "# HELP gateway_requests_rejected_total Requests shed by admission control or guardrails\n# TYPE gateway_requests_rejected_total counter"
+    },
+    {
+      "concurrency": 8,
+      "summary": {
+        "total_requests": 24,
+        "succeeded": 24,
+        "rejected_429": 0,
+        "failed_other": 0,
+        "wall_time_s": 14.056,
+        "output_tok_per_s": 218.555,
+        "total_tok_per_s": 272.269,
+        "goodput_pct": 100.0,
+        "ttft_p50_ms": 200.029,
+        "ttft_p95_ms": 294.101,
+        "ttft_p99_ms": 294.524,
+        "tpot_p50_ms": 34.9,
+        "tpot_p95_ms": 35.554,
+        "tpot_p99_ms": 35.743,
+        "itl_p95_ms": 41.065,
+        "e2e_p50_ms": 4684.194,
+        "e2e_p95_ms": 4747.717,
+        "e2e_p99_ms": 4748.306,
+        "queue_wait_p95_ms": 9376.957,
+        "cost_per_1m_output_tokens_usd": 0.4448
+      },
+      "gpu_before": {
+        "available": true,
+        "name": "Tesla T4",
+        "vram_used_bytes": 14093123584,
+        "vram_total_bytes": 16106127360,
+        "sm_util_pct": 100.0,
+        "power_watts": 68.47,
+        "temp_c": 77.0
+      },
+      "gpu_after": {
+        "available": true,
+        "name": "Tesla T4",
+        "vram_used_bytes": 14095220736,
+        "vram_total_bytes": 16106127360,
+        "sm_util_pct": 100.0,
+        "power_watts": 67.26,
+        "temp_c": 77.0
+      },
+      "metrics_excerpt": "# HELP gateway_requests_rejected_total Requests shed by admission control or guardrails\n# TYPE gateway_requests_rejected_total counter"
+    },
+    {
+      "concurrency": 16,
+      "summary": {
+        "total_requests": 24,
+        "succeeded": 24,
+        "rejected_429": 0,
+        "failed_other": 0,
+        "wall_time_s": 13.9744,
+        "output_tok_per_s": 219.831,
+        "total_tok_per_s": 273.859,
+        "goodput_pct": 33.33,
+        "ttft_p50_ms": 4831.428,
+        "ttft_p95_ms": 4879.191,
+        "ttft_p99_ms": 4880.254,
+        "tpot_p50_ms": 35.011,
+        "tpot_p95_ms": 35.372,
+        "tpot_p99_ms": 35.414,
+        "itl_p95_ms": 40.056,
+        "e2e_p50_ms": 9277.26,
+        "e2e_p95_ms": 9370.916,
+        "e2e_p99_ms": 9372.33,
+        "queue_wait_p95_ms": 4687.051,
+        "cost_per_1m_output_tokens_usd": 0.4423
+      },
+      "gpu_before": {
+        "available": true,
+        "name": "Tesla T4",
+        "vram_used_bytes": 14095220736,
+        "vram_total_bytes": 16106127360,
+        "sm_util_pct": 100.0,
+        "power_watts": 67.26,
+        "temp_c": 77.0
+      },
+      "gpu_after": {
+        "available": true,
+        "name": "Tesla T4",
+        "vram_used_bytes": 14095220736,
+        "vram_total_bytes": 16106127360,
+        "sm_util_pct": 100.0,
+        "power_watts": 66.32,
+        "temp_c": 77.0
+      },
+      "metrics_excerpt": "# HELP gateway_requests_rejected_total Requests shed by admission control or guardrails\n# TYPE gateway_requests_rejected_total counter"
+    }
+  ]
+}

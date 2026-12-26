@@ -1,0 +1,65 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct-AWQ",
+  "total": 8,
+  "passed": 8,
+  "accuracy_pct": 100.0,
+  "avg_latency_ms": 136.61,
+  "results": [
+    {
+      "case_id": "math-1",
+      "expected": "408",
+      "actual": "408",
+      "passed": true,
+      "latency_ms": 146.17
+    },
+    {
+      "case_id": "math-2",
+      "expected": "12",
+      "actual": "12",
+      "passed": true,
+      "latency_ms": 133.92
+    },
+    {
+      "case_id": "capital-1",
+      "expected": "Tokyo",
+      "actual": "Tokyo",
+      "passed": true,
+      "latency_ms": 133.95
+    },
+    {
+      "case_id": "capital-2",
+      "expected": "Paris",
+      "actual": "Paris",
+      "passed": true,
+      "latency_ms": 110.76
+    },
+    {
+      "case_id": "http-1",
+      "expected": "429",
+      "actual": "429",
+      "passed": true,
+      "latency_ms": 167.18
+    },
+    {
+      "case_id": "http-2",
+      "expected": "503",
+      "actual": "503",
+      "passed": true,
+      "latency_ms": 155.39
+    },
+    {
+      "case_id": "gpu-1",
+      "expected": "16",
+      "actual": "16",
+      "passed": true,
+      "latency_ms": 134.75
+    },
+    {
+      "case_id": "gpu-2",
+      "expected": "4",
+      "actual": "4",
+      "passed": true,
+      "latency_ms": 110.77
+    }
+  ]
+}
