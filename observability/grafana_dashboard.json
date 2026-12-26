@@ -1,0 +1,50 @@
+{
+  "title": "T4 LLM Serving Stack — Golden Signals",
+  "uid": "t4-llm-serving",
+  "schemaVersion": 39,
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "TTFT p50 / p95 / p99 (s)",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        { "expr": "histogram_quantile(0.50, rate(gateway_ttft_seconds_bucket[1m]))", "legendFormat": "p50" },
+        { "expr": "histogram_quantile(0.95, rate(gateway_ttft_seconds_bucket[1m]))", "legendFormat": "p95" },
+        { "expr": "histogram_quantile(0.99, rate(gateway_ttft_seconds_bucket[1m]))", "legendFormat": "p99" }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "TPOT p50 / p95 / p99 (s)",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        { "expr": "histogram_quantile(0.50, rate(gateway_tpot_seconds_bucket[1m]))", "legendFormat": "p50" },
+        { "expr": "histogram_quantile(0.95, rate(gateway_tpot_seconds_bucket[1m]))", "legendFormat": "p95" },
+        { "expr": "histogram_quantile(0.99, rate(gateway_tpot_seconds_bucket[1m]))", "legendFormat": "p99" }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "vLLM KV-Cache Utilization & Preemptions",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [
+        { "expr": "vllm:gpu_cache_usage_perc", "legendFormat": "kv_cache_pct" },
+        { "expr": "rate(vllm:num_preemptions_total[1m])", "legendFormat": "preemptions/s" }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Admission Shedding (429) & GPU Telemetry",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [
+        { "expr": "rate(gateway_requests_rejected_total[1m])", "legendFormat": "429 shed/s" },
+        { "expr": "gpu_sm_utilization_ratio", "legendFormat": "sm_util" },
+        { "expr": "gpu_vram_used_bytes / gpu_vram_total_bytes", "legendFormat": "vram_ratio" }
+      ]
+    }
+  ]
+}

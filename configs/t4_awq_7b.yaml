@@ -1,0 +1,16 @@
+# vLLM config tuned for Google Colab Free T4 (15 GiB usable VRAM, Turing sm_75)
+# Pre-quantized AWQ INT4 shrinks 7B weights to ~5.0-5.5 GB leaving room for KV cache.
+model: Qwen/Qwen2.5-7B-Instruct-AWQ
+served_model_name: Qwen/Qwen2.5-7B-Instruct-AWQ
+quantization: awq
+dtype: float16
+max_model_len: 2048
+gpu_memory_utilization: 0.90
+max_num_seqs: 16
+max_num_batched_tokens: 2048
+block_size: 16
+enable_prefix_caching: true
+enable_chunked_prefill: true
+enforce_eager: false
+host: 127.0.0.1
+port: 8001

@@ -1,0 +1,15 @@
+# vLLM config tuned for Google Colab Free T4 (15 GiB usable VRAM, Turing sm_75)
+# Constraints: no native BF16 (use float16), no FlashAttention-2, ~320 GB/s HBM BW
+model: Qwen/Qwen2.5-3B-Instruct
+served_model_name: Qwen/Qwen2.5-3B-Instruct
+dtype: float16
+max_model_len: 2048
+gpu_memory_utilization: 0.90
+max_num_seqs: 16
+max_num_batched_tokens: 2048
+block_size: 16
+enable_prefix_caching: true
+enable_chunked_prefill: true
+enforce_eager: false
+host: 127.0.0.1
+port: 8001
